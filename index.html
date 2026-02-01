@@ -1,66 +1,26 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <title>ثبت سفارش بازاریاب</title>
-  <style>
-    body { font-family: sans-serif; padding: 20px; background: #f5f5f5; }
-    form { background: #fff; padding: 20px; border-radius: 10px; max-width: 400px; margin: auto; }
-    input, textarea { width: 100%; margin-bottom: 10px; padding: 8px; border-radius: 5px; border: 1px solid #ccc; }
-    button { padding: 10px 20px; border: none; border-radius: 5px; background: #28a745; color: white; cursor: pointer; }
-    button:hover { background: #218838; }
-  </style>
+<meta charset="UTF-8">
+<title>سفارش بازاریاب</title>
+<style>
+  body { font-family: Tahoma, sans-serif; background: #f9f9f9; padding: 50px; }
+  form { background: #fff; padding: 20px; border-radius: 10px; max-width: 400px; margin: auto; box-shadow: 0 0 10px rgba(0,0,0,0.1);}
+  input, textarea, button { width: 100%; padding: 10px; margin-top: 10px; border-radius: 5px; border: 1px solid #ccc; }
+  button { background: #4CAF50; color: white; border: none; cursor: pointer; }
+  button:hover { background: #45a049; }
+</style>
 </head>
 <body>
-  <h2>ثبت سفارش بازاریاب</h2>
-  <form id="orderForm">
-    <input type="text" name="fullname" placeholder="نام و نام خانوادگی" required>
-    <input type="text" name="phone" placeholder="تلفن" required>
-    <input type="text" name="address" placeholder="آدرس" required>
-    <input type="text" name="amount" placeholder="مقدار" required>
-    <input type="text" name="price" placeholder="قیمت" required>
-    <textarea name="note" placeholder="توضیح"></textarea>
-    <button type="submit">ارسال سفارش</button>
-  </form>
 
-  <script>
-    const TOKEN = "1899360877:BDUY75m_Zg3_9H0h-exSms2Mf97-iAhimBY"; // توکن بات بله
-    const CHAT_ID = "@shekar_dara"; // شناسه کانال بله
+<h2>ثبت سفارش بازاریاب</h2>
 
-    document.getElementById('orderForm').addEventListener('submit', async function(e){
-      e.preventDefault();
-      const data = {
-        fullname: this.fullname.value,
-        phone: this.phone.value,
-        address: this.address.value,
-        amount: this.amount.value,
-        price: this.price.value,
-        note: this.note.value
-      };
+<form action="https://forms.gle/PoYokz2v6nBVisSq9" method="get" target="_blank">
+  <input type="text" name="entry.1111111111" placeholder="نام" required>
+  <input type="text" name="entry.2222222222" placeholder="نام خانوادگی" required>
+  <textarea name="entry.3333333333" placeholder="توضیحات سفارش" required></textarea>
+  <button type="submit">ثبت سفارش</button>
+</form>
 
-      const text = 
-🟢 سفارش جدید
-👤 نام: ${data.fullname || '-'}
-📦 مقدار: ${data.amount || '-'}
-💰 قیمت: ${data.price || '-'}
-📍 آدرس: ${data.address || '-'}
-📞 تلفن: ${data.phone || '-'}
-📝 توضیح: ${data.note || '-'}
-;
-
-      try {
-        await fetch(https://tapi.bale.ai/bot${TOKEN}/sendMessage, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ chat_id: CHAT_ID, text: text })
-        });
-        alert("سفارش شما ثبت شد!");
-        this.reset();
-      } catch(err) {
-        alert("خطا در ارسال سفارش!");
-        console.error(err);
-      }
-    });
-  </script>
 </body>
 </html>
